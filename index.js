@@ -46,7 +46,7 @@ const Country = mongoose.model("Country", countrySchema, "Countries");
 async function startServer() {
   
     // add your SRV string with a database called countries
-  await mongoose.connect("...");
+  await mongoose.connect("mongodb+srv://SE12:CSH2026@cluster0.ytvmkmf.mongodb.net/?appName=Cluster0");
 
   app.listen(3000, () => {
     console.log("Server is running");
