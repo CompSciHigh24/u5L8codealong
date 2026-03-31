@@ -1,7 +1,7 @@
-const express = require("express");
-// import your mongoose
+// Install EJS, Express, and MongoDB in Terminal
 
-// install your mongoose
+const express = require("express");
+const mongoose = require("mongoose");
 
 const app = express();
 
@@ -10,24 +10,47 @@ app.use((req, res, next) => {
   next();
 });
 
-// create a studentSchema with name, grade, advisory, and fav subject
+app.set("view engine", "ejs");
 
-// connect your schema to a model called Student
+app.use(express.json());
 
-// create a route hanlder for /g12 that returns every student in grade 12
+const countrySchema = new mongoose.Schema({
+  country: { type: String },
+  flagURL: { type: String },
+  population: { type: Number },
+  officialLanguage: { type: String },
+  hasNuclearWeapons: { type: Boolean },
+});
 
-// (OYO) create a route hanlder for /me that returns yourself without using your name in the query
+const Country = mongoose.model("Country", countrySchema, "Countries");
 
-// (OYO) create a route hanlder for /friend that returns someone at your table using their name in the query
-
-// Write an async function called startServer
-// inside make sure to connect to mongoose w/ your SRV string
-// (make sure your call you name your database myClass!)
-// Save a document to mongoDB about yourself 
-// (OYO) save 2 more documents about students at your table
-// make sure to start your server 
+// Create a POST route for "/add/country" that adds a country using the request body (3 points)
+// Use postman to add at least THREE different countries
 
 
-// call startServer
+// Create a GET route for "/" that renders countries.ejs with every country from the Countries collection (1 point)
 
-// if you finished all the excersizes try these 
+
+// Go to countries.ejs and follow the tasks there (2 points)
+
+
+// Create a dynamic PATCH route handler for "/update/{name}" that modifies the population of the country specified in the path (3 points)
+// Test this route on post man
+
+
+
+// Create a DELETE route handler for "/delete/country" that deletes a country of your choice (3 points)
+// Test this route on post man
+
+
+async function startServer() {
+  
+    // add your SRV string with a database called countries
+  await mongoose.connect("...");
+
+  app.listen(3000, () => {
+    console.log("Server is running");
+  });
+}
+
+startServer();
